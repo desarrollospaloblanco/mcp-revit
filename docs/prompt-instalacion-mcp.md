@@ -1,13 +1,13 @@
 # Instalar el MCP de Revit en otra máquina
 
-Prompt para que cualquier persona de DPB instale el MCP de Revit en su propia máquina y su propia cuenta de Claude. Todo se descarga del release más reciente del repo público [`desarrollospaloblanco/mcp-revit`](https://github.com/desarrollospaloblanco/mcp-revit/releases): add-in ya compilado para Revit 2023 a 2026, servidor MCP con sus dependencias, scripts, extractor de PDF y skills de Claude. No hace falta clonar, compilar ni tener cuenta de GitHub.
+Prompt para que cualquier persona de DPB instale el MCP de Revit en su propia máquina y su propia cuenta de Claude. Todo se descarga del release más reciente del repo público [`desarrollospaloblanco/mcp-revit`](https://github.com/desarrollospaloblanco/mcp-revit/releases): add-in ya compilado para Revit 2023 a 2027, servidor MCP con sus dependencias, scripts, extractor de PDF y skills de Claude. No hace falta clonar, compilar ni tener cuenta de GitHub.
 
 ## Antes de empezar (lo hace la persona, no Claude)
 
 | Requisito | Detalle |
 |---|---|
 | Claude Code | Instalado (app de escritorio, pestaña Code, o CLI) y con sesión iniciada en su cuenta. |
-| Revit | 2023, 2024, 2025 o 2026 instalado. **Cerrado** durante la instalación. |
+| Revit | 2023, 2024, 2025, 2026 o 2027 instalado. **Cerrado** durante la instalación. |
 | Permisos | Poder instalar programas con winget si le falta Node.js. |
 
 ## Cómo usarlo
@@ -50,7 +50,7 @@ Comprueba que dentro existan addin\, server\build\index.js, scripts\install-addi
 Lee `.claude\skills\instalar-mcp-revit\SKILL.md` de la carpeta extraída: es la referencia oficial. Si contradice este prompt, gana el skill y me avisas.
 
 PASO 4 - Versiones de Revit
-Detecta qué versiones hay instaladas revisando `C:\Program Files\Autodesk\Revit 2023`, `2024`, `2025` y `2026`. Pregúntame en cuáles instalar (puedo elegir varias).
+Detecta qué versiones hay instaladas revisando `C:\Program Files\Autodesk\Revit 2023`, `2024`, `2025`, `2026` y `2027`. Pregúntame en cuáles instalar (puedo elegir varias).
 
 PASO 5 - Revit cerrado
 Comprueba con `Get-Process Revit -ErrorAction SilentlyContinue`. Si está abierto, pídeme que guarde mi trabajo y lo cierre, y espera mi confirmación antes de seguir.
@@ -102,7 +102,7 @@ Cada versión va en su propia carpeta porque mientras Claude está abierto el se
 
 ## Publicar una versión nueva (mantenedores)
 
-Con los cambios ya en `main`, crear y subir un tag. El workflow [Release](../.github/workflows/release.yml) compila Revit 2023 a 2026 y publica `mcp-revit-<tag>.zip`:
+Con los cambios ya en `main`, crear y subir un tag. El workflow [Release](../.github/workflows/release.yml) compila Revit 2023 a 2027 y publica `mcp-revit-<tag>.zip`:
 
 ```bash
 git tag v1.2.0 origin/main

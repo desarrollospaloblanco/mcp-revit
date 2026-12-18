@@ -8,7 +8,7 @@ description: Compilar, instalar o actualizar el add-in de Revit de este fork y c
 ## Instalación desde el release (otras máquinas, sin compilar)
 
 Para usuarios que solo usan el MCP. Cada tag `v*` publica `mcp-revit-<tag>.zip` (workflow
-`.github/workflows/release.yml`) con el add-in compilado para Revit 2023 a 2026, el servidor con sus
+`.github/workflows/release.yml`) con el add-in compilado para Revit 2023 a 2027, el servidor con sus
 dependencias, los scripts, el extractor de PDF y estos skills. Requisito: Node.js 20+. El repo es público,
 así que la descarga no necesita GitHub CLI ni iniciar sesión. El prompt listo para pegar está en `docs/prompt-instalacion-mcp.md`.
 
@@ -29,7 +29,7 @@ se vuelve a registrar el MCP con la ruta nueva.
 
 ## Requisitos de la máquina (instalación desde el código)
 
-- Revit 2023–2026, .NET SDK (`dotnet`), Node.js 20+ y Git.
+- Revit 2023–2027, .NET SDK (`dotnet`; el 10 para Revit 2027), Node.js 20+ y Git.
 - Para el extractor de PDF: Python 3 con `pip install -r tools/pdf-to-revit/requirements.txt`.
 - Compilar con `dotnet build`, **no con msbuild**: el MSBuild de Build Tools puede no traer el SDK
   de .NET y falla con MSB4236 en los destinos net48 (Revit 2023/2024).

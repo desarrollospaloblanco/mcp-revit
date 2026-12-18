@@ -32,7 +32,7 @@ El código viene de una cadena de proyectos de código abierto con licencia MIT:
 | Scripts en C# | Una transacción en el documento activo | Un solo deshacer por ejecución en todos los documentos, prueba en seco, política de aprobación e historial de 14 días |
 | Sesiones de Revit | Una, en el puerto 8080 | Hasta diez, puertos 8080 a 8089, con registro de instancias |
 | Unidades | Pies o milímetros según la herramienta | Metros en todas las herramientas nuevas |
-| Distribución | Paquete npm y zips del upstream | Release propio con add-in para Revit 2023 a 2026, servidor, scripts y skills |
+| Distribución | Paquete npm y zips del upstream | Release propio con add-in para Revit 2023 a 2027, servidor, scripts y skills |
 | Flujos completos | Ninguno | Modelo desde PDF, cuantificación de concreto, acero en quintales, planos de áreas y presentación |
 
 ### Qué traía el proyecto original
@@ -197,7 +197,7 @@ No son herramientas nuevas, pero cambian cómo se comportan todas.
 | Parámetros estrictos en el servidor | Un parámetro mal escrito falla con su nombre en lugar de usar el valor por defecto en silencio |
 | Guardia de diálogos | `set_dialog_guard` y `scripts/revit-dialog-watcher.ps1` contestan los diálogos que bloquean la API |
 | Instalación propia | `scripts/install-addin.ps1` compila, respalda, instala y registra todos los comandos |
-| Release propio | Cada tag `v*` publica un zip con el add-in para Revit 2023 a 2026, el servidor con dependencias, los scripts y los skills |
+| Release propio | Cada tag `v*` publica un zip con el add-in para Revit 2023 a 2027, el servidor con dependencias, los scripts y los skills |
 | Skills de Claude Code | `instalar-mcp-revit` y `pdf-a-revit` en `.claude/skills/` |
 | Herramientas externas | `tools/pdf-to-revit` (PDF a especificación) y `tools/rebar-report` (Excel, HTML y presentación del acero) |
 
@@ -368,7 +368,7 @@ Revit y devuelve el resultado por la misma cadena.
 ## Requisitos
 
 - **Node.js 20+** para el servidor MCP.
-- **Autodesk Revit 2023 a 2026** con el release de DPB. La solución también compila para Revit 2020 a 2022.
+- **Autodesk Revit 2023 a 2027** con el release de DPB. La solución también compila para Revit 2020 a 2022.
 - **.NET SDK** para compilar desde el clon.
 
 ## Pruebas

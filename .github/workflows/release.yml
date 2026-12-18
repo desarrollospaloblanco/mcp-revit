@@ -25,7 +25,7 @@ jobs:
         with:
           node-version: 22
 
-      # The test project in the solution uses Nice3point.Revit.Sdk, which needs the .NET 10 SDK.
+      # Revit 2027 and the test project (Nice3point.Revit.Sdk) need the .NET 10 SDK.
       - name: Setup .NET
         uses: actions/setup-dotnet@v4
         with:
@@ -52,9 +52,9 @@ jobs:
       # (same as install-addin.ps1). The commandset's DeployCommandSet
       # target copies its output into the plugin's AddIn layout.
       # ---------------------------------------------------------------
-      - name: Build add-in (Revit 2023-2026)
+      - name: Build add-in (Revit 2023-2027)
         run: |
-          foreach ($short in '23', '24', '25', '26') {
+          foreach ($short in '23', '24', '25', '26', '27') {
             dotnet build mcp-servers-for-revit.sln -c "Release R$short" -v q -nologo
             if ($LASTEXITCODE -ne 0) { throw "dotnet build failed for Release R$short" }
           }
@@ -70,7 +70,7 @@ jobs:
           $stage = "release-stage"
           New-Item -ItemType Directory -Force -Path "$stage/addin", "$stage/scripts", "$stage/tools", "$stage/.claude" | Out-Null
 
-          foreach ($year in '2023', '2024', '2025', '2026') {
+          foreach ($year in '2023', '2024', '2025', '2026', '2027') {
             $addinDir = "plugin/bin/AddIn $year Release R$($year.Substring(2))"
             if (-not (Test-Path "$addinDir/revit_mcp_plugin/Commands/RevitMCPCommandSet/$year/RevitMCPCommandSet.dll")) {
               throw "Incomplete add-in output for Revit ${year}: $addinDir"

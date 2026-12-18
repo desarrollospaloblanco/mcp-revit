@@ -190,9 +190,21 @@ namespace RevitMCPCommandSet.Services.Rebar
                 for (int i = 0; i + 1 < p.Points.Count; i++)
                     curves.Add(Line.CreateBound(p.Points[i] * Metric.FeetPerMeter, p.Points[i + 1] * Metric.FeetPerMeter));
                 RebarHookType h0 = Hook(p.StartHook), h1 = Hook(p.EndHook);
+#if REVIT2027_OR_GREATER
+                // Revit 2027 takes hooks through BarTerminationsData; its default orientation is Left, as before.
+                var terminations = new BarTerminationsData(_doc)
+                {
+                    HookTypeIdAtStart = h0?.Id ?? ElementId.InvalidElementId,
+                    HookTypeIdAtEnd = h1?.Id ?? ElementId.InvalidElementId
+                };
+                var rebar = Autodesk.Revit.DB.Structure.Rebar.CreateFromCurves(_doc,
+                    p.Stirrup ? RebarStyle.StirrupTie : RebarStyle.Standard, _barTypes[p.Size], host, p.Normal, curves,
+                    terminations, true, true);
+#else
                 var rebar = Autodesk.Revit.DB.Structure.Rebar.CreateFromCurves(_doc,
                     p.Stirrup ? RebarStyle.StirrupTie : RebarStyle.Standard, _barTypes[p.Size], h0, h1, host, p.Normal, curves,
                     RebarHookOrientation.Left, RebarHookOrientation.Left, true, true);
+#endif
                 if (rebar == null) return "Revit could not build a bar from these points";
                 if (p.Count > 1)
                     rebar.GetShapeDrivenAccessor().SetLayoutAsNumberWithSpacing(p.Count, Metric.Ft(p.Spacing), true, true, true);

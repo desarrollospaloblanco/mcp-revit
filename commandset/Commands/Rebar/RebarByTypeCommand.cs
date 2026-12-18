@@ -89,7 +89,8 @@ namespace RevitMCPCommandSet.Commands.Rebar
                     deletedFromPreviousRun = removed,
                     parametersCreated = created,
                     result = RebarCommandOptions.Report(placer, pieces, generator.Meshes, dryRun),
-                    insideConcrete = RebarCommandOptions.InsideConcrete(parameters, () => generator.Concrete, pieces)
+                    // A fresh read: the solids the beam rules cached before placing are no longer valid after its transactions.
+                    insideConcrete = RebarCommandOptions.InsideConcrete(parameters, () => new RebarConcrete(doc), pieces)
                 };
             }, RebarCommandOptions.Timeout(parameters, 1800));
         }

@@ -19,7 +19,7 @@ namespace RevitMCPCommandSet.Services.Rebar
         private readonly List<Element> _foundations;
         private RebarConcrete _concrete;
 
-        /// <summary>The concrete of the model, read on first use; the commands reuse it for the inside-concrete check.</summary>
+        /// <summary>The concrete of the model, read on first use while building the bars (beam supports and hook room).</summary>
         public RebarConcrete Concrete => _concrete ?? (_concrete = new RebarConcrete(_doc));
 
         public List<BarSpec> Bars { get; } = new List<BarSpec>();
